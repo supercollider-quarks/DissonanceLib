@@ -112,10 +112,10 @@
 	// 	^(2..this.asFloat).product
 	// }
 
-	
-	
-/*	Return a sequence of largest prime powers for a given harmonicity minimum. Pitch range is 
-	in octaves, ex, 0.03.minHarmonicityVector(1,13) yields [12, 8, 3, 2, 1, 1]. 
+
+
+/*	Return a sequence of largest prime powers for a given harmonicity minimum. Pitch range is
+	in octaves, ex, 0.03.minHarmonicityVector(1,13) yields [12, 8, 3, 2, 1, 1].
 	They correspond to the powers of the harmonic space bases 2,3,5,7,11,and 13 inside an octave.
 	"A maximum powers sequence includes intervals, the harmonicities of which may lie
 	below the minimum suggested [by this method]...The maximum power sequence guarantees merely
@@ -275,7 +275,7 @@ USAGE:  a_prime.primeHarmonics(highest_harmonic)
 		}
 		^[sum, denom].reduceRatio
 
-	} 
+	}
 
 	ratioSub {|that| var denom, diff;
 		if (this[1] != that[1]) {
@@ -397,6 +397,18 @@ USAGE:  a_prime.primeHarmonics(highest_harmonic)
 
 	}
 
+	ratioToSubharmonics {var numerator, denominator;
+		if ( (this.size == 2) and: (this[0].isNumber) ) {
+			numerator = this[1];
+			denominator = this[0];
+			^[numerator.lcm(denominator).div(denominator)]
+		}{
+			numerator = this.collect{|x| x[1]};
+			denominator = this.collect{|x| x[0]};
+			^(numerator * denominator.reduce(\lcm)).div(denominator);
+		};
+
+	}
 	// must be an array of whole numbers
 	// ex. [24,27,30,32,36,40,45,48].harmonicsToRatios ->
 	//					 [[1,1],[9,8],[5,4],[4,3],[3,2],[5,3],[15,8],[2,1]]
