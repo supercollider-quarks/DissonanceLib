@@ -7,5 +7,7 @@ DissonanceLib depends on quarks: MathLib, VectorSpace and ZArchive. Optionally, 
 Version 0.6
 
 This library was part of the PhD thesis of Juan S. Lach, *Harmonic Duality. From interval ratios and pitch distance to spectra and sensory dissonance*. 
-[https://hdl.handle.net/1887/20291](https://hdl.handle.net/1887/20291)
+[https://hdl.handle.net/1887/20291](https://hdl.handle.net/1887/20291)<<<<<<< master
+
+=======
 
